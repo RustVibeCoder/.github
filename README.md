@@ -50,6 +50,10 @@ Click the **♥ Sponsor** button at the top of this page (managed via `.github/F
   <a href="https://dalink.to/rustvibecoder"><img src="donate/sponsor_logo.png" alt="Primary Sponsor Platform" height="34" /></a><br/>
   <a href="https://dalink.to/rustvibecoder"><img src="donate/sponsor_qr.png" alt="Primary Sponsor Platform QR" width="160" /></a>
 </p>
+
+**Other Support Platforms / Другие площадки поддержки:**
+
+- **Ko-fi:** [https://ko-fi.com/rustvibecoder](https://ko-fi.com/rustvibecoder)
 <!-- FUNDING_END -->
 
 ---
