@@ -1,0 +1,122 @@
+name: Sync FUNDING.yml to README.md
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/FUNDING.yml"
+      - ".github/workflows/sync-funding-readme.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update README.md from .github/FUNDING.yml
+        run: |
+          python3 - << 'PYEOF'
+          import re
+          from pathlib import Path
+          import yaml
+
+          funding_path = Path(".github/FUNDING.yml")
+          readme_path = Path("README.md")
+          data = yaml.safe_load(funding_path.read_text(encoding="utf-8")) or {}
+
+          URL_TEMPLATES = {
+              "github": ("GitHub Sponsors", "https://github.com/sponsors/{}"),
+              "patreon": ("Patreon", "https://www.patreon.com/{}"),
+              "open_collective": ("Open Collective", "https://opencollective.com/{}"),
+              "ko_fi": ("Ko-fi", "https://ko-fi.com/{}"),
+              "tidelift": ("Tidelift", "https://tidelift.com/subscription/pkg/{}"),
+              "community_bridge": ("LFX Mentorship / CommunityBridge", "https://funding.communitybridge.org/projects/{}"),
+              "liberapay": ("Liberapay", "https://liberapay.com/{}"),
+              "issuehunt": ("IssueHunt", "https://issuehunt.io/r/{}"),
+              "lfx_crowdfunding": ("LFX Crowdfunding", "https://crowdfunding.lfx.linuxfoundation.org/projects/{}"),
+              "polar": ("Polar", "https://polar.sh/{}"),
+              "buy_me_a_coffee": ("Buy Me a Coffee", "https://www.buymeacoffee.com/{}"),
+              "thanks_dev": ("thanks.dev", "https://thanks.dev/u/gh/{}"),
+          }
+
+          def label_for_custom_url(u: str) -> str:
+              low = u.lower()
+              if "dalink.to" in low or "donationalerts" in low:
+                  return "DonationAlerts (DALINK)"
+              if "boosty.to" in low:
+                  return "Boosty"
+              if "paypal" in low:
+                  return "PayPal"
+              if "t.me" in low or "telegram" in low:
+                  return "Telegram"
+              if "patreon" in low:
+                  return "Patreon"
+              if "ko-fi" in low:
+                  return "Ko-fi"
+              if "buymeacoffee" in low:
+                  return "Buy Me a Coffee"
+              m = re.match(r"https?://(?:www\.)?([^/]+)", u)
+              return m.group(1) if m else "Support Link"
+
+          entries = []
+          for key, val in data.items():
+              if not val:
+                  continue
+              items = val if isinstance(val, list) else [val]
+              for item in items:
+                  s = str(item).strip()
+                  if not s:
+                      continue
+                  if key == "custom":
+                      entries.append((label_for_custom_url(s), s))
+                  elif key in URL_TEMPLATES:
+                      title, tmpl = URL_TEMPLATES[key]
+                      entries.append((title, tmpl.format(s)))
+
+          if not entries:
+              raise SystemExit("No funding entries found in .github/FUNDING.yml")
+
+          primary_label, primary_url = entries[0]
+          lines = [
+              f"- **Primary Support Platform ({primary_label}):** [{primary_url}]({primary_url})",
+              "",
+              '<p align="left">',
+              f'  <a href="{primary_url}"><img src="donate/sponsor_logo.png" alt="Primary Sponsor Platform" height="34" /></a><br/>',
+              f'  <a href="{primary_url}"><img src="donate/sponsor_qr.png" alt="Primary Sponsor Platform QR" width="160" /></a>',
+              "</p>",
+          ]
+
+          if len(entries) > 1:
+              lines.append("")
+              lines.append("#### Other Support Platforms / Другие площадки поддержки")
+              lines.append("")
+              for lbl, u in entries[1:]:
+                  lines.append(f"- **{lbl}:** [{u}]({u})")
+
+          generated = "\n".join(lines)
+          readme = readme_path.read_text(encoding="utf-8")
+          pattern = re.compile(r"<!-- FUNDING_START -->.*?<!-- FUNDING_END -->", re.S)
+          replacement = f"<!-- FUNDING_START -->\n{generated}\n<!-- FUNDING_END -->"
+          if not pattern.search(readme):
+              raise SystemExit("Markers <!-- FUNDING_START --> / <!-- FUNDING_END --> not found in README.md")
+          new_readme = pattern.sub(replacement, readme, count=1)
+          if new_readme != readme:
+              readme_path.write_text(new_readme, encoding="utf-8")
+              print("[OK] README.md updated from .github/FUNDING.yml")
+          else:
+              print("[OK] README.md already up to date")
+          PYEOF
+
+      - name: Commit updated README.md
+        run: |
+          if ! git diff --quiet README.md; then
+            git config user.name "RustVibeCoder"
+            git config user.email "364768338+RustVibeCoder@users.noreply.github.com"
+            git add README.md
+            git commit -m "Auto-sync README.md support platforms from .github/FUNDING.yml [skip ci]"
+            git push
+          fi
