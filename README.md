@@ -18,7 +18,8 @@ Click the **♥ Sponsor** button at the top of this page (managed via `.github/F
 - **DonationAlerts (DALINK):** [https://dalink.to/rustvibecoder](https://dalink.to/rustvibecoder)
 
 <p align="left">
-  <a href="https://github.com/RustVibeCoder/.github?sponsor=1"><img src="donate/donate_qr.png" alt="RustVibeCoder Voluntary Support QR" width="150" /></a>
+  <a href="https://dalink.to/rustvibecoder"><img src="donate/donationalerts_logo.png" alt="DonationAlerts" height="24" /></a><br/>
+  <a href="https://dalink.to/rustvibecoder"><img src="donate/sponsor_qr.png" alt="QR — https://dalink.to/rustvibecoder" width="160" /></a>
 </p>
 
 ---
@@ -27,4 +28,5 @@ Click the **♥ Sponsor** button at the top of this page (managed via `.github/F
 
 - `.github/FUNDING.yml` — manages the **♥ Sponsor** button & payment platform list across all public repositories of **RustVibeCoder**.
 - `donate/donate_signed.json` — Ed25519-signed voluntary support URL read dynamically by all **RustVibeCoder** desktop & mobile apps.
-- `donate/donate_qr.png` — single shared QR code synced automatically into all apps and README pages.
+- `donate/donate_qr.png` — QR code used inside apps and project READMEs (points to this sponsorship hub).
+- `donate/sponsor_qr.png` — QR code displayed on this page for the primary sponsorship platform (`https://dalink.to/rustvibecoder`).
