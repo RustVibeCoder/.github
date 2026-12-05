@@ -92,7 +92,7 @@ jobs:
 
           if len(entries) > 1:
               lines.append("")
-              lines.append("#### Other Support Platforms / Другие площадки поддержки")
+              lines.append("**Other Support Platforms / Другие площадки поддержки:**")
               lines.append("")
               for lbl, u in entries[1:]:
                   lines.append(f"- **{lbl}:** [{u}]({u})")
