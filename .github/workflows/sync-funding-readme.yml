@@ -47,6 +47,8 @@ jobs:
               low = u.lower()
               if "dalink.to" in low or "donationalerts" in low:
                   return "DonationAlerts (DALINK)"
+              if "afdian.com" in low or "afdian.net" in low:
+                  return "Afdian (爱发电)"
               if "boosty.to" in low:
                   return "Boosty"
               if "paypal" in low:
@@ -92,7 +94,7 @@ jobs:
 
           if len(entries) > 1:
               lines.append("")
-              lines.append("**Other Support Platforms / Другие площадки поддержки:**")
+              lines.append("**Other Support Platforms / Другие площадки поддержки / 其他支持平台:**")
               lines.append("")
               for lbl, u in entries[1:]:
                   lines.append(f"- **{lbl}:** [{u}]({u})")
