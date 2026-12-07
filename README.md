@@ -51,8 +51,9 @@ Click the **♥ Sponsor** button at the top of this page (managed via `.github/F
   <a href="https://dalink.to/rustvibecoder"><img src="donate/sponsor_qr.png" alt="Primary Sponsor Platform QR" width="160" /></a>
 </p>
 
-**Other Support Platforms / Другие площадки поддержки:**
+**Other Support Platforms / Другие площадки поддержки / 其他支持平台:**
 
+- **Afdian (爱发电):** [https://afdian.com/a/rustvibecoder](https://afdian.com/a/rustvibecoder)
 - **Ko-fi:** [https://ko-fi.com/rustvibecoder](https://ko-fi.com/rustvibecoder)
 <!-- FUNDING_END -->
 
